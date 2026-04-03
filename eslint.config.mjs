@@ -17,5 +17,16 @@ export default tseslint.config(
       sourceType: "module",
       globals: globals.node,
     },
-  }
+  },
+  {
+    files: ["migrations/**/*.js"],
+    languageOptions: {
+      ecmaVersion: "latest",
+      sourceType: "script",
+      globals: globals.node,
+    },
+    rules: {
+      "@typescript-eslint/no-unused-vars": "off",
+    },
+  },
 );

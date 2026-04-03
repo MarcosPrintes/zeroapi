@@ -60,6 +60,32 @@ Remover um container específico:
 docker rm -f nome_ou_id_do_container
 ```
 
+### Recriar containers com imagens atualizadas
+
+**Serviços só com imagem do registry** (como neste projeto: Postgres e pgAdmin): para baixar de novo as camadas da imagem e subir de novo:
+
+```bash
+docker compose down
+docker compose pull
+docker compose up -d
+```
+
+**Quando existir um serviço com `build:` (Dockerfile)**: para descartar cache de build e subir sempre com o que está no Dockerfile:
+
+```bash
+docker compose down
+docker compose build --no-cache
+docker compose up -d
+```
+
+Em um único passo (rebuild + subir):
+
+```bash
+docker compose up -d --build --force-recreate
+```
+
+Use `--no-cache` no `build` quando mudanças no Dockerfile não aparecerem no container (layers antigas em cache).
+
 ### Troubleshooting de conexão com Postgres
 
 Erro comum:
